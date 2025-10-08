@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background-image: url("d2.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.login-container, .signup-container {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type="text"], input[type="password"], input[type="email"] {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button[type="submit"] {
+    width: 100%;
+    height: 40px;
+    background-color: #4CAF50;
+    color: #fff;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #3e8e41;
+}
+
+#error-message, #signup-error-message {
+    color: red;
+}
+</style>
+<body>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form id="login-form">
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+        <p id="error-message"></p>
+        <p>Don't have an account? <a href="#" id="signup-link">Sign up</a></p>
+    </div>
+
+    <div class="signup-container" style="display: none;">
+        <h1>Sign Up</h1>
+        <form id="signup-form">
+            <label for="username">Username:</label>
+            <input type="text" id="signup-username" name="username" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="signup-password" name="password" required>
+
+            <label for="confirm-password">Confirm Password:</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+
+            <button type="submit">Sign Up</button>
+        </form>
+        <p id="signup-error-message"></p>
+        <p>Already have an account? <a href="#" id="login-link">Login</a></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    const loginForm = document.getElementById('login-form');
+const signupForm = document.getElementById('signup-form');
+const loginContainer = document.querySelector('.login-container');
+const signupContainer = document.querySelector('.signup-container');
+const signupLink = document.getElementById('signup-link');
+const loginLink = document.getElementById('login-link');
+
+signupLink.addEventListener('click', () => {
+    loginContainer.style.display = 'none';
+    signupContainer.style.display = 'block';
+});
+
+loginLink.addEventListener('click', () => {
+    signupContainer.style.display = 'none';
+    loginContainer.style.display = 'block';
+});
+
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+    // Call API to authenticate user
+    authenticateUser(username, password);
+});
+
+signupForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('signup-username').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('signup-password').value;
+    const confirmPassword = document.getElementById('confirm-password').value;
+    if (password === confirmPassword
+    const loginForm = document.getElementById('login-form');
+const signupForm = document.getElementById('signup-form');
+const loginContainer = document.querySelector('.login-container');
+const signupContainer = document.querySelector('.signup-container');
+const signupLink = document.getElementById('signup-link');
+const loginLink = document.getElementById('login-link');
+const errorMessage = document.getElementById('error-message');
+const signupErrorMessage = document.getElementById('signup-error-message');
+
+// Sample user data stored in local storage
+let users = JSON.parse(localStorage.getItem('users')) || [];
+
+signupLink.addEventListener('click', () => {
+    loginContainer.style.display = 'none';
+    signupContainer.style.display = 'block';
+});
+
+loginLink.addEventListener('click', () => {
+    signupContainer.style.display = 'none';
+    loginContainer.style.display = 'block';
+});
+
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+</script>
+  </html>
